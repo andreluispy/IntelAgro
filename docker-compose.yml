@@ -1,0 +1,13 @@
+services:
+  intelagro:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - intelagro_data:/app/backend/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+
+volumes:
+  intelagro_data:
