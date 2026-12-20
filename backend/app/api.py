@@ -174,3 +174,105 @@ def financial_summary(herd_id: int, db: Session = Depends(get_db)):
     if not summary:
         raise HTTPException(status_code=404, detail="Rebanho não encontrado")
     return summary
+
+
+# ---------- Horses (independentes de rebanho) ----------
+@router.get("/horses", response_model=List[schemas.HorseOut])
+def list_horses(db: Session = Depends(get_db)):
+    return crud.get_horses(db)
+
+
+@router.post("/horses", response_model=schemas.HorseOut)
+def create_horse(horse: schemas.HorseCreate, db: Session = Depends(get_db)):
+    return crud.create_horse(db, horse)
+
+
+@router.get("/horses/{horse_id}", response_model=schemas.HorseOut)
+def get_horse(horse_id: int, db: Session = Depends(get_db)):
+    horse = crud.get_horse(db, horse_id)
+    if not horse:
+        raise HTTPException(status_code=404, detail="Cavalo não encontrado")
+    return horse
+
+
+@router.put("/horses/{horse_id}", response_model=schemas.HorseOut)
+def update_horse(horse_id: int, horse: schemas.HorseUpdate, db: Session = Depends(get_db)):
+    updated = crud.update_horse(db, horse_id, horse)
+    if not updated:
+        raise HTTPException(status_code=404, detail="Cavalo não encontrado")
+    return updated
+
+
+@router.delete("/horses/{horse_id}")
+def delete_horse(horse_id: int, db: Session = Depends(get_db)):
+    ok = crud.delete_horse(db, horse_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Cavalo não encontrado")
+    return {"ok": True}
+
+
+@router.post("/horses/{horse_id}/photo")
+async def upload_horse_photo(
+    horse_id: int,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    horse = crud.get_horse(db, horse_id)
+    if not horse:
+        raise HTTPException(status_code=404, detail="Cavalo não encontrado")
+
+    ext = os.path.splitext(file.filename)[1]
+    filename = f"horse_{horse_id}{ext}"
+    path = os.path.join(PASTA_FOTOS, filename)
+
+    with open(path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    horse.photo_path = f"/static/photos/{filename}"
+    db.commit()
+    db.refresh(horse)
+    return {"photo_path": horse.photo_path}
+
+
+# ---------- Horse Costs ----------
+@router.get("/horses/{horse_id}/costs", response_model=List[schemas.HorseCostOut])
+def list_horse_costs(horse_id: int, db: Session = Depends(get_db)):
+    return crud.get_horse_costs(db, horse_id)
+
+
+@router.post("/horses/{horse_id}/costs", response_model=schemas.HorseCostOut)
+def create_horse_cost(horse_id: int, cost: schemas.HorseCostCreate, db: Session = Depends(get_db)):
+    horse = crud.get_horse(db, horse_id)
+    if not horse:
+        raise HTTPException(status_code=404, detail="Cavalo não encontrado")
+    return crud.create_horse_cost(db, cost)
+
+
+@router.delete("/horse-costs/{cost_id}")
+def delete_horse_cost(cost_id: int, db: Session = Depends(get_db)):
+    ok = crud.delete_horse_cost(db, cost_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Custo não encontrado")
+    return {"ok": True}
+
+
+# ---------- Horse Sales ----------
+@router.get("/horses/{horse_id}/sales", response_model=List[schemas.HorseSaleOut])
+def list_horse_sales(horse_id: int, db: Session = Depends(get_db)):
+    return crud.get_horse_sales(db)
+
+
+@router.post("/horses/{horse_id}/sales", response_model=schemas.HorseSaleOut)
+def create_horse_sale(horse_id: int, sale: schemas.HorseSaleCreate, db: Session = Depends(get_db)):
+    horse = crud.get_horse(db, horse_id)
+    if not horse:
+        raise HTTPException(status_code=404, detail="Cavalo não encontrado")
+    return crud.create_horse_sale(db, sale)
+
+
+@router.delete("/horse-sales/{sale_id}")
+def delete_horse_sale(sale_id: int, db: Session = Depends(get_db)):
+    ok = crud.delete_horse_sale(db, sale_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Venda não encontrada")
+    return {"ok": True}

@@ -3,52 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IntelAgro — Gestão de Rebanhos</title>
+    <title>IntelAgro — Gestão de Rebanhos Pecuários</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-50 text-slate-900 font-santos">
+<body class="bg-slate-50 text-slate-900 font-santos antialiased">
 
     <!-- Navbar -->
-    <nav class="bg-slate-900 text-white shadow sticky top-0 z-50">
+    <nav class="bg-slate-900 text-white shadow-xl sticky top-0 z-50 border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-bold text-white text-lg">IA</div>
-                    <h1 class="font-playfair font-bold text-xl tracking-tight">Intel<span class="text-emerald-400">Agro</span></h1>
+                    <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center font-bold text-white text-xl shadow-lg flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <div>
+                        <h1 class="font-playfair font-bold text-xl tracking-tight text-white">Intel<span class="text-emerald-400">Agro</span></h1>
+                        <p class="text-xs text-emerald-200 tracking-wider uppercase font-medium">Gestão Pecuária</p>
+                    </div>
                 </div>
-                <div class="flex items-center gap-4">
-                    <button onclick="app.openModal('herd')" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-lg text-sm font-medium transition shadow-md flex items-center gap-2">
+                <div class="flex items-center gap-6">
+                    <button onclick="app.openModal('herd')" class="bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-md flex items-center gap-2 border border-emerald-400/30">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                         Novo Rebanho
                     </button>
-                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-sm font-medium">U</div>
+                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-sm font-medium border border-slate-600">U</div>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Layout principal -->
-    <div class="flex">
+    <div class="flex min-h-screen">
         <!-- Sidebar -->
-        <aside class="hidden md:flex md:w-64 bg-white border-r border-slate-200 flex-col h-screen">
-            <div class="p-6">
-                <h2 class="font-playfair font-bold text-slate-900 text-lg mb-6">Menu</h2>
-                <nav class="space-y-1">
-                    <button onclick="app.showSection('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 font-medium transition">
+        <aside class="hidden md:flex md:w-72 bg-white border-r border-slate-200 flex-col h-screen shrink-0">
+            <div class="p-6 flex-none">
+                <h2 class="font-playfair font-bold text-slate-900 text-lg mb-8 tracking-tight">Menu</h2>
+                <nav class="space-y-0.5">
+                    <button onclick="app.showSection('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-emerald-50 text-emerald-700 font-medium transition shadow-sm border-l-4 border-emerald-600 bg-gradient-to-r from-emerald-50 to-white">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                         Dashboard
                     </button>
-                    <button onclick="app.showSection('herds')" id="nav-herds" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <button onclick="app.showSection('herds')" id="nav-herds" class="nav-item w-full flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white text-slate-600 hover:bg-slate-50 font-medium transition border border-slate-100 hover:border-emerald-200">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         Rebanhos
                     </button>
-                    <button onclick="app.showSection('animals')" id="nav-animals" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white text-slate-600 hover:bg-slate-50 font-medium transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2 2v2zM5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Animais
+                    <button onclick="app.showSection('cavalos')" id="nav-cavalos" class="nav-item w-full flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white text-slate-600 hover:bg-slate-50 font-medium transition border border-slate-100 hover:border-emerald-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v14l2-2c0-1.664 2.273-2.597 4-2.597s4 .933 4 2.597l2 2V3zm0 0l2 2m-2-2v10m0 0L3 7m18 4l-2-2m-2 2v-2c0-1.664-2.273-2.597-4-2.597S9.727 5.336 9.727 7v2l2 2z"></path></svg>
+                        Cavalos
                     </button>
-                    <button onclick="app.showSection('finance')" id="nav-finance" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-white text-slate-600 hover:bg-slate-50 font-medium transition">
+                    <button onclick="app.showSection('finance')" id="nav-finance" class="nav-item w-full flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white text-slate-600 hover:bg-slate-50 font-medium transition border border-slate-100 hover:border-emerald-200">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         Financeiro
                     </button>
@@ -60,14 +65,14 @@
         <main class="flex-1 p-6 md:p-8 overflow-y-auto h-[calc(100vh-4rem)]">
             
             <!-- Dashboard -->
-            <section id="section-dashboard" class="space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+            <section id="section-dashboard" class="space-y-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-2">
                     <div>
-                        <h2 class="font-playfair font-bold text-2xl text-slate-900">Visão Geral</h2>
-                        <p class="text-slate-500 text-sm">Acompanhe seus rebanhos e desempenho financeiro.</p>
+                        <h2 class="font-playfair font-bold text-3xl text-slate-900 mb-1">Visão Geral</h2>
+                        <p class="text-slate-500 text-sm">Acompanhe seus rebanhos e desempenho financeiro da fazenda.</p>
                     </div>
-                    <div class="flex gap-2">
-                        <button onclick="app.refreshDashboard()" class="bg-white border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition flex items-center gap-2">
+                    <div class="flex gap-3">
+                        <button onclick="app.refreshDashboard()" class="bg-white border border-slate-200 px-5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 transition shadow-sm flex items-center gap-2">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                             Atualizar
                         </button>
@@ -75,36 +80,59 @@
                 </div>
 
                 <!-- Cards resumo -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity">
                             <svg class="w-24 h-24 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                         </div>
-                        <p class="text-slate-500 text-sm font-medium uppercase tracking-wider mb-1">Total de rebanhos</p>
-                        <h3 id="stat-herds" class="text-3xl font-bold text-slate-900">0</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Total de rebanhos</p>
+                        <h3 id="stat-herds" class="text-3xl font-bold text-slate-900 font-playfair">0</h3>
+                        <p class="text-emerald-600 text-xs font-medium mt-2 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                            Ativos
+                        </p>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity">
                             <svg class="w-24 h-24 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2 2v2zM5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                         </div>
-                        <p class="text-slate-500 text-sm font-medium uppercase tracking-wider mb-1">Total de animais</p>
-                        <h3 id="stat-animals" class="text-3xl font-bold text-slate-900">0</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Total de animais</p>
+                        <h3 id="stat-animals" class="text-3xl font-bold text-slate-900 font-playfair">0</h3>
+                        <p class="text-blue-600 text-xs font-medium mt-2 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
+                            Registrados
+                        </p>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden">
-                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity">
                             <svg class="w-24 h-24 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </div>
-                        <p class="text-slate-500 text-sm font-medium uppercase tracking-wider mb-1">Lucro líquido</p>
-                        <h3 id="stat-profit" class="text-3xl font-bold text-slate-900">R$ 0,00</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Lucro líquido</p>
+                        <h3 id="stat-profit" class="text-3xl font-bold text-slate-900 font-playfair">R$ 0,00</h3>
+                        <p id="stat-profit-label" class="text-xs font-medium mt-2"></p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 relative overflow-hidden group">
+                        <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity">
+                            <svg class="w-24 h-24 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Cavalos</p>
+                        <h3 id="stat-horses" class="text-3xl font-bold text-slate-900 font-playfair">0</h3>
+                        <p class="text-rose-600 text-xs font-medium mt-2 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></span>
+                            Independentes
+                        </p>
                     </div>
                 </div>
 
                 <!-- Rebanhos recentes -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
-                    <h3 class="font-bold text-lg text-slate-900 mb-4 flex items-center gap-2">
-                        <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Rebanhos cadastrados
-                    </h3>
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Rebanhos cadastrados
+                        </h3>
+                        <button onclick="app.showSection('herds')" class="text-emerald-600 text-sm font-medium hover:text-emerald-500 transition">Ver todos →</button>
+                    </div>
                     <div id="dashboard-herds-list" class="space-y-3">
                         <!-- preenchido por JS -->
                     </div>
@@ -112,52 +140,59 @@
             </section>
 
             <!-- Rebanhos -->
-            <section id="section-herds" class="hidden space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <section id="section-herds" class="hidden space-y-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
                     <div>
-                        <h2 class="font-playfair font-bold text-2xl text-slate-900">Rebanhos</h2>
+                        <h2 class="font-playfair font-bold text-3xl text-slate-900 mb-1">Rebanhos</h2>
                         <p class="text-slate-500 text-sm">Cadastre e gerencie seus rebanhos por tipo de animal.</p>
                     </div>
+                    <button onclick="app.openModal('herd')" class="bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 rounded-xl text-white font-medium shadow-md transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Novo Rebanho
+                    </button>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="herds-grid">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="herds-grid">
                     <!-- cards de rebanhos -->
                 </div>
             </section>
 
-            <!-- Detalhe do Rebanho (animais, custos, vendas, financeiro) -->
-            <section id="section-herd-detail" class="hidden space-y-6">
+            <!-- Detalhe do Rebanho -->
+            <section id="section-herd-detail" class="hidden space-y-8">
                 <div class="flex items-center gap-3 mb-2">
-                    <button onclick="app.showSection('herds')" class="text-slate-500 hover:text-slate-700 text-sm font-medium">&larr; Voltar</button>
-                    <h2 id="herd-detail-title" class="font-playfair font-bold text-2xl text-slate-900">Rebanho</h2>
+                    <button onclick="app.showSection('herds')" class="text-slate-400 hover:text-slate-600 transition">&larr; Voltar aos rebanhos</button>
+                    <h2 id="herd-detail-title" class="font-playfair font-bold text-3xl text-slate-900">Rebanho</h2>
                 </div>
 
                 <!-- Resumo financeiro do rebanho -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <p class="text-slate-500 text-sm font-medium uppercase">Despesas</p>
-                        <h3 id="hd-expenses" class="text-2xl font-bold text-slate-900">R$ 0,00</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Despesas</p>
+                        <h3 id="hd-expenses" class="text-3xl font-bold text-rose-600 font-playfair">R$ 0,00</h3>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <p class="text-slate-500 text-sm font-medium uppercase">Faturamento</p>
-                        <h3 id="hd-revenue" class="text-2xl font-bold text-emerald-600">R$ 0,00</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Faturamento</p>
+                        <h3 id="hd-revenue" class="text-3xl font-bold text-emerald-600 font-playfair">R$ 0,00</h3>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <p class="text-slate-500 text-sm font-medium uppercase">Lucro</p>
-                        <h3 id="hd-profit" class="text-2xl font-bold text-slate-900">R$ 0,00</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Lucro</p>
+                        <h3 id="hd-profit" class="text-3xl font-bold text-slate-900 font-playfair">R$ 0,00</h3>
                     </div>
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-                        <p class="text-slate-500 text-sm font-medium uppercase">Animais</p>
-                        <h3 id="hd-count" class="text-2xl font-bold text-slate-900">0</h3>
+                        <p class="text-slate-400 text-xs font-medium uppercase tracking-wider mb-1">Animais</p>
+                        <h3 id="hd-count" class="text-3xl font-bold text-slate-900 font-playfair">0</h3>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <!-- Animais -->
                     <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                         <div class="flex justify-between items-center mb-6">
-                            <h3 class="font-bold text-lg text-slate-900">Animais</h3>
-                            <button onclick="app.openModal('animal')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium shadow transition flex items-center gap-2">
+                            <div>
+                                <h3 class="font-bold text-lg text-slate-900">Animais do rebanho</h3>
+                                <p class="text-slate-500 text-sm">O custo de compra já é lançado automaticamente como despesa.</p>
+                            </div>
+                            <button onclick="app.openModal('animal')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-medium shadow-md transition flex items-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                 Novo Animal
                             </button>
@@ -168,61 +203,67 @@
                     </div>
 
                     <!-- Custos e vendas -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-6">
-                        <div>
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                             <h3 class="font-bold text-lg text-slate-900 mb-4">Registrar Gasto</h3>
                             <form id="cost-form" class="space-y-4">
                                 <input type="hidden" id="cost-herd-id">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="col-span-2">
                                         <label class="block text-sm font-medium text-slate-700 mb-1">Descrição</label>
-                                        <input type="text" id="cost-desc" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ex: Ração, vacina..." required>
+                                        <input type="text" id="cost-desc" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Ex: Ração, vacina, remédio..." required>
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-slate-700 mb-1">Categoria</label>
-                                        <select id="cost-cat" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none">
-                                            <option value="feed">Ração / Alimento</option>
-                                            <option value="vaccine">Vacina</option>
-                                            <option value="medicine">Remédio</option>
-                                            <option value="other">Outro</option>
+                                        <select id="cost-cat" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none bg-white">
+                                            <option value="feed">🌾 Ração / Alimento</option>
+                                            <option value="vaccine">💉 Vacina</option>
+                                            <option value="medicine">💊 Remédio</option>
+                                            <option value="other">📦 Outro</option>
                                         </select>
                                     </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-sm font-medium text-slate-700 mb-1">Valor (R$)</label>
-                                        <input type="number" step="0.01" id="cost-amount" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                                        <input type="number" step="0.01" id="cost-amount" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none" required>
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-slate-700 mb-1">Data</label>
-                                        <input type="date" id="cost-date" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                                        <input type="date" id="cost-date" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none" required>
                                     </div>
                                 </div>
-                                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg font-medium transition">Adicionar Gasto</button>
+                                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl font-medium transition shadow-sm">Adicionar Gasto</button>
                             </form>
                         </div>
-                        <div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                             <h3 class="font-bold text-lg text-slate-900 mb-4">Vender Animal</h3>
                             <form id="sale-form" class="space-y-4">
                                 <input type="hidden" id="sale-animal-id">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <div>
                                         <label class="block text-sm font-medium text-slate-700 mb-1">Valor da venda (R$)</label>
-                                        <input type="number" step="0.01" id="sale-amount" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                                        <input type="number" step="0.01" id="sale-amount" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none" required>
                                     </div>
                                     <div>
                                         <label class="block text-sm font-medium text-slate-700 mb-1">Comprador</label>
-                                        <input type="text" id="sale-buyer" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Nome do comprador">
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-slate-700 mb-1">Data</label>
-                                        <input type="date" id="sale-date" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                                        <input type="text" id="sale-buyer" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none" placeholder="Nome do comprador">
                                     </div>
                                 </div>
-                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-medium transition">Registrar Venda</button>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Data</label>
+                                        <input type="date" id="sale-date" class="w-full border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 outline-none" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-xl font-medium transition shadow-sm">Registrar Venda</button>
                             </form>
                         </div>
-                        <div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                             <h3 class="font-bold text-lg text-slate-900 mb-4">Gastos recentes</h3>
-                            <div id="herd-costs-list" class="space-y-2">
+                            <div id="herd-costs-list" class="space-y-3">
                                 <!-- preenchido por JS -->
                             </div>
                         </div>
@@ -230,26 +271,30 @@
                 </div>
             </section>
 
-            <!-- Animais (lista global) -->
-            <section id="section-animals" class="hidden space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <!-- Cavalos (aba exclusiva - independente de rebanho) -->
+            <section id="section-cavalos" class="hidden space-y-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
                     <div>
-                        <h2 class="font-playfair font-bold text-2xl text-slate-900">Animais</h2>
-                        <p class="text-slate-500 text-sm">Gerencie todos os animais da fazenda.</p>
+                        <h2 class="font-playfair font-bold text-3xl text-slate-900 mb-1">Cavalos</h2>
+                        <p class="text-slate-500 text-sm">Gerencie os cavalos da fazenda de forma independente dos rebanhos.</p>
                     </div>
+                    <button onclick="app.openModal('horse')" class="bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 rounded-xl text-white font-medium shadow-md transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Novo Cavalo
+                    </button>
                 </div>
-                <div id="animals-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                    <!-- cards de animais -->
+                <div id="cavalos-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- cards de cavalos -->
                 </div>
             </section>
 
             <!-- Financeiro -->
-            <section id="section-finance" class="hidden space-y-6">
+            <section id="section-finance" class="hidden space-y-8">
                 <div>
-                    <h2 class="font-playfair font-bold text-2xl text-slate-900">Financeiro</h2>
+                    <h2 class="font-playfair font-bold text-3xl text-slate-900 mb-1">Financeiro</h2>
                     <p class="text-slate-500 text-sm">Controle de despesas, faturamento e lucro por rebanho.</p>
                 </div>
-                <div id="finance-list" class="space-y-4">
+                <div id="finance-list" class="space-y-6">
                     <!-- preenchido por JS -->
                 </div>
             </section>
@@ -261,11 +306,11 @@
     <div id="toast"></div>
 
     <!-- Modal genérico -->
-    <div id="modal" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-sm" onclick="app.closeModal()">
-        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto mt-20 mx-4" onclick="event.stopPropagation()">
+    <div id="modal" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-md" onclick="app.closeModal()">
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto mt-20 mx-4 border border-slate-200" onclick="event.stopPropagation()">
             <div class="p-6 border-b border-slate-100 flex justify-between items-center">
-                <h3 id="modal-title" class="font-bold text-lg text-slate-900">Título</h3>
-                <button onclick="app.closeModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+                <h3 id="modal-title" class="font-bold text-lg text-slate-900 font-playfair">Título</h3>
+                <button onclick="app.closeModal()" class="text-slate-400 hover:text-slate-600 transition">&times;</button>
             </div>
             <div class="p-6" id="modal-body">
                 <!-- conteúdo dinâmico -->

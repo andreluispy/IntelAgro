@@ -58,6 +58,27 @@ def create_animal(db: Session, animal: schemas.AnimalCreate):
     db.add(db_animal)
     db.commit()
     db.refresh(db_animal)
+
+    # Se houve custo de compra, cria automaticamente um gasto no rebanho
+    if animal.purchase_cost and animal.purchase_cost > 0:
+        db_cost = models.Cost(
+            herd_id=db_animal.herd_id,
+            animal_id=db_animal.id,
+            description=f"Compra de animal: {db_animal.name}",
+            category="animal",
+            amount=animal.purchase_cost,
+            date=animal.purchase_date or date.today(),
+            notes="Custo automático gerado na compra do animal",
+        )
+        db.add(db_cost)
+        db.commit()
+        db.refresh(db_cost)
+
+        # vincula o custo ao animal
+        db_animal.related_cost_id = db_cost.id
+        db.commit()
+        db.refresh(db_animal)
+
     return db_animal
 
 
@@ -65,10 +86,51 @@ def update_animal(db: Session, animal_id: int, animal: schemas.AnimalUpdate):
     db_animal = get_animal(db, animal_id)
     if not db_animal:
         return None
+
+    old_cost = None
+    if db_animal.related_cost_id:
+        old_cost = get_cost(db, db_animal.related_cost_id)
+
     for key, value in animal.model_dump(exclude_unset=True).items():
         setattr(db_animal, key, value)
     db.commit()
     db.refresh(db_animal)
+
+    # Se mudou o custo de compra, atualiza ou cria o gasto relacionado
+    new_cost = animal.purchase_cost if animal.purchase_cost is not None else db_animal.purchase_cost
+    new_date = animal.purchase_date if animal.purchase_date is not None else db_animal.purchase_date
+
+    if new_cost and new_cost > 0:
+        if old_cost:
+            old_cost.description = f"Compra de animal: {db_animal.name}"
+            old_cost.category = "animal"
+            old_cost.amount = new_cost
+            old_cost.date = new_date
+            db.commit()
+            db.refresh(old_cost)
+        else:
+            db_cost = models.Cost(
+                herd_id=db_animal.herd_id,
+                animal_id=db_animal.id,
+                description=f"Compra de animal: {db_animal.name}",
+                category="animal",
+                amount=new_cost,
+                date=new_date,
+                notes="Custo automático gerado na compra do animal",
+            )
+            db.add(db_cost)
+            db.commit()
+            db.refresh(db_cost)
+            db_animal.related_cost_id = db_cost.id
+            db.commit()
+            db.refresh(db_animal)
+    elif old_cost:
+        # Se o custo virou zero, remove o gasto relacionado
+        db.delete(old_cost)
+        db_animal.related_cost_id = None
+        db.commit()
+        db.refresh(db_animal)
+
     return db_animal
 
 
@@ -76,6 +138,13 @@ def delete_animal(db: Session, animal_id: int):
     db_animal = get_animal(db, animal_id)
     if not db_animal:
         return False
+
+    # remove o custo relacionado se existir
+    if db_animal.related_cost_id:
+        related_cost = get_cost(db, db_animal.related_cost_id)
+        if related_cost:
+            db.delete(related_cost)
+
     db.delete(db_animal)
     db.commit()
     return True
@@ -209,3 +278,96 @@ def get_financial_summary(db: Session, herd_id: int):
         sold_count=sold_count or 0,
         active_count=active_count or 0,
     )
+
+
+# ---------- Horses (independentes de rebanho) ----------
+def get_horses(db: Session):
+    return db.query(models.Horse).all()
+
+
+def get_horse(db: Session, horse_id: int):
+    return db.query(models.Horse).filter(models.Horse.id == horse_id).first()
+
+
+def create_horse(db: Session, horse: schemas.HorseCreate):
+    db_horse = models.Horse(**horse.model_dump())
+    db.add(db_horse)
+    db.commit()
+    db.refresh(db_horse)
+    return db_horse
+
+
+def update_horse(db: Session, horse_id: int, horse: schemas.HorseUpdate):
+    db_horse = get_horse(db, horse_id)
+    if not db_horse:
+        return None
+    for key, value in horse.model_dump(exclude_unset=True).items():
+        setattr(db_horse, key, value)
+    db.commit()
+    db.refresh(db_horse)
+    return db_horse
+
+
+def delete_horse(db: Session, horse_id: int):
+    db_horse = get_horse(db, horse_id)
+    if not db_horse:
+        return False
+    db.delete(db_horse)
+    db.commit()
+    return True
+
+
+# ---------- Horse Costs ----------
+def get_horse_costs(db: Session, horse_id: int):
+    return db.query(models.HorseCost).filter(models.HorseCost.horse_id == horse_id).all()
+
+
+def create_horse_cost(db: Session, cost: schemas.HorseCostCreate):
+    db_cost = models.HorseCost(**cost.model_dump())
+    db.add(db_cost)
+    db.commit()
+    db.refresh(db_cost)
+    return db_cost
+
+
+def delete_horse_cost(db: Session, cost_id: int):
+    db_cost = db.query(models.HorseCost).filter(models.HorseCost.id == cost_id).first()
+    if not db_cost:
+        return False
+    db.delete(db_cost)
+    db.commit()
+    return True
+
+
+# ---------- Horse Sales ----------
+def get_horse_sales(db: Session):
+    return db.query(models.HorseSale).all()
+
+
+def create_horse_sale(db: Session, sale: schemas.HorseSaleCreate):
+    db_sale = models.HorseSale(**sale.model_dump())
+    horse = db.query(models.Horse).filter(models.Horse.id == sale.horse_id).first()
+    if horse:
+        horse.status = "sold"
+        horse.sold_price = sale.amount
+        horse.sold_date = sale.date
+        horse.buyer = sale.buyer
+    db.add(db_sale)
+    db.commit()
+    db.refresh(db_sale)
+    return db_sale
+
+
+def delete_horse_sale(db: Session, sale_id: int):
+    db_sale = db.query(models.HorseSale).filter(models.HorseSale.id == sale_id).first()
+    if not db_sale:
+        return False
+    horse = db.query(models.Horse).filter(models.Horse.id == db_sale.horse_id).first()
+    if horse:
+        horse.status = "active"
+        horse.sold_price = None
+        horse.sold_date = None
+        horse.buyer = None
+    db.delete(db_sale)
+    db.commit()
+    return True

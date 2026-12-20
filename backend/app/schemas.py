@@ -63,6 +63,7 @@ class AnimalOut(AnimalBase):
     id: int
     herd_id: int
     photo_path: Optional[str] = None
+    related_cost_id: Optional[int] = None
     created_at: datetime
 
     class Config:
@@ -132,3 +133,86 @@ class FinancialSummary(BaseModel):
     animal_count: int
     sold_count: int
     active_count: int
+
+
+# ---------- Horse (independente de rebanho) ----------
+class HorseBase(BaseModel):
+    name: str
+    breed: Optional[str] = None
+    birth_date: Optional[date] = None
+    purchase_date: Optional[date] = None
+    purchase_cost: float = 0.0
+    status: str = "active"
+    sold_price: Optional[float] = None
+    sold_date: Optional[date] = None
+    buyer: Optional[str] = None
+    notes: Optional[str] = None
+
+
+class HorseCreate(HorseBase):
+    pass
+
+
+class HorseUpdate(BaseModel):
+    name: Optional[str] = None
+    breed: Optional[str] = None
+    birth_date: Optional[date] = None
+    purchase_date: Optional[date] = None
+    purchase_cost: Optional[float] = None
+    status: Optional[str] = None
+    sold_price: Optional[float] = None
+    sold_date: Optional[date] = None
+    buyer: Optional[str] = None
+    notes: Optional[str] = None
+
+
+class HorseOut(HorseBase):
+    id: int
+    photo_path: Optional[str] = None
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Horse Cost ----------
+class HorseCostBase(BaseModel):
+    description: str
+    category: str  # feed, vaccine, medicine, other
+    amount: float
+    date: date
+    notes: Optional[str] = None
+
+
+class HorseCostCreate(HorseCostBase):
+    horse_id: int
+
+
+class HorseCostOut(HorseCostBase):
+    id: int
+    horse_id: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Horse Sale ----------
+class HorseSaleBase(BaseModel):
+    amount: float
+    date: date
+    buyer: Optional[str] = None
+    notes: Optional[str] = None
+
+
+class HorseSaleCreate(HorseSaleBase):
+    horse_id: int
+
+
+class HorseSaleOut(HorseSaleBase):
+    id: int
+    horse_id: int
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
