@@ -1,6 +1,8 @@
 from sqlalchemy import Column, Integer, String, Float, Date, ForeignKey, Text, DateTime
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
+from datetime import date
+
 from .database import Base
 
 
@@ -9,12 +11,16 @@ class Herd(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(100), nullable=False)
-    animal_type = Column(String(50), nullable=False)  # cow, goat, sheep, pig, horse, other
+    animal_type = Column(String(50), nullable=False)  # cow, goat, sheep, pig, other
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     animals = relationship("Animal", back_populates="herd", cascade="all, delete-orphan")
     costs = relationship("Cost", back_populates="herd", cascade="all, delete-orphan")
+
+    @property
+    def animal_count(self) -> int:
+        return len(self.animals)
 
 
 class Animal(Base):
@@ -39,6 +45,35 @@ class Animal(Base):
     herd = relationship("Herd", back_populates="animals")
     costs = relationship("Cost", back_populates="animal", cascade="all, delete-orphan")
     sales = relationship("Sale", back_populates="animal", cascade="all, delete-orphan")
+    weighings = relationship(
+        "Weighing",
+        back_populates="animal",
+        cascade="all, delete-orphan",
+        order_by="Weighing.date",
+    )
+    health_records = relationship(
+        "HealthRecord", back_populates="animal", cascade="all, delete-orphan"
+    )
+
+    @property
+    def herd_name(self):
+        return self.herd.name if self.herd else None
+
+    @property
+    def latest_weight(self):
+        if not self.weighings:
+            return None
+        return sorted(self.weighings, key=lambda w: w.date)[-1].weight_kg
+
+    @property
+    def age_months(self):
+        if not self.birth_date:
+            return None
+        today = date.today()
+        months = (today.year - self.birth_date.year) * 12 + (today.month - self.birth_date.month)
+        if today.day < self.birth_date.day:
+            months -= 1
+        return max(months, 0)
 
 
 class Cost(Base):
@@ -48,7 +83,7 @@ class Cost(Base):
     herd_id = Column(Integer, ForeignKey("herds.id"), nullable=False)
     animal_id = Column(Integer, ForeignKey("animals.id"), nullable=True)
     description = Column(String(200), nullable=False)
-    category = Column(String(50), nullable=False)  # feed, vaccine, medicine, other
+    category = Column(String(50), nullable=False)  # feed, vaccine, medicine, other, animal
     amount = Column(Float, nullable=False)
     date = Column(Date, nullable=False)
     notes = Column(Text, nullable=True)
@@ -72,6 +107,59 @@ class Sale(Base):
     animal = relationship("Animal", back_populates="sales")
 
 
+class Weighing(Base):
+    __tablename__ = "weighings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    animal_id = Column(Integer, ForeignKey("animals.id"), nullable=True)
+    horse_id = Column(Integer, ForeignKey("horses.id"), nullable=True)
+    date = Column(Date, nullable=False)
+    weight_kg = Column(Float, nullable=False)
+    notes = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    animal = relationship("Animal", back_populates="weighings")
+    horse = relationship("Horse", back_populates="weighings")
+
+
+class HealthRecord(Base):
+    __tablename__ = "health_records"
+
+    id = Column(Integer, primary_key=True, index=True)
+    animal_id = Column(Integer, ForeignKey("animals.id"), nullable=True)
+    horse_id = Column(Integer, ForeignKey("horses.id"), nullable=True)
+    kind = Column(String(30), nullable=False)  # vaccine, deworming, treatment, checkup, other
+    description = Column(String(200), nullable=False)
+    product = Column(String(120), nullable=True)
+    date = Column(Date, nullable=False)
+    next_due = Column(Date, nullable=True)
+    notes = Column(Text, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    animal = relationship("Animal", back_populates="health_records")
+    horse = relationship("Horse", back_populates="health_records")
+
+    @property
+    def subject_name(self):
+        if self.animal:
+            return self.animal.name
+        if self.horse:
+            return self.horse.name
+        return "—"
+
+    @property
+    def subject_type(self):
+        return "horse" if self.horse_id else "animal"
+
+    @property
+    def herd_name(self):
+        if self.animal and self.animal.herd:
+            return self.animal.herd.name
+        if self.horse:
+            return "Cavalos"
+        return None
+
+
 class Horse(Base):
     __tablename__ = "horses"
 
@@ -91,6 +179,31 @@ class Horse(Base):
 
     costs = relationship("HorseCost", back_populates="horse", cascade="all, delete-orphan")
     sales = relationship("HorseSale", back_populates="horse", cascade="all, delete-orphan")
+    weighings = relationship(
+        "Weighing",
+        back_populates="horse",
+        cascade="all, delete-orphan",
+        order_by="Weighing.date",
+    )
+    health_records = relationship(
+        "HealthRecord", back_populates="horse", cascade="all, delete-orphan"
+    )
+
+    @property
+    def latest_weight(self):
+        if not self.weighings:
+            return None
+        return sorted(self.weighings, key=lambda w: w.date)[-1].weight_kg
+
+    @property
+    def age_months(self):
+        if not self.birth_date:
+            return None
+        today = date.today()
+        months = (today.year - self.birth_date.year) * 12 + (today.month - self.birth_date.month)
+        if today.day < self.birth_date.day:
+            months -= 1
+        return max(months, 0)
 
 
 class HorseCost(Base):

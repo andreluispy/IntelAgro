@@ -3,11 +3,11 @@ services:
     build: .
     ports:
       - "8000:8000"
-    volumes:
-      - intelagro_data:/app/backend/app
+    # Para persistir o banco e as fotos, descomente os bind mounts abaixo
+    # (ou use um volume nomeado) apontando para dentro do container:
+    # volumes:
+    #   - ./backend/app/intelagro.db:/app/backend/app/intelagro.db
+    #   - ./backend/app/static/photos:/app/backend/app/static/photos
     environment:
       - PYTHONUNBUFFERED=1
     restart: unless-stopped
-
-volumes:
-  intelagro_data:
